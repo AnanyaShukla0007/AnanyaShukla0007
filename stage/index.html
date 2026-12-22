@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light the Stage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#07111F;color:#F8FAFC;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;padding:18px 14px 32px}
+main{max-width:980px;margin:auto}a{color:#22D3EE}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-bottom:12px}h1{font-size:24px;margin:0}
+#st{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(#07111F 78%,#0F1D33 78%);border:1px solid #24344F;padding:0 11% 26px;text-align:center}
+#st:before,#st:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:9%;background:repeating-linear-gradient(90deg,#5B21B6 0 6px,#3B1580 18px,#5B21B6 30px)}#st:before{left:0;border-radius:0 0 60% 0/0 0 100% 0}#st:after{right:0;border-radius:0 0 0 60%/0 0 0 100%}
+#lights{display:flex;justify-content:space-around;height:150px}#lights i{position:relative;width:36px;height:26px;background:#334155;clip-path:none;border-radius:0 0 8px 8px}
+#lights i:after{content:"";position:absolute;left:50%;top:26px;width:min(190px,22vw);height:300px;transform:translateX(-50%);background:linear-gradient(rgba(253,230,138,.42),rgba(253,230,138,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transition:opacity .5s}#lights i:before{content:"";position:absolute;left:3px;right:3px;bottom:-4px;height:8px;border-radius:50%;background:#FDE68A;transition:background .5s}
+#lights i.off:after{opacity:0}#lights i.off:before{background:#111827}
+#word{position:relative;z-index:1;display:flex;justify-content:center;gap:clamp(3px,.8vw,8px)}#word b{flex:0 1 60px;min-width:0;aspect-ratio:4/5;display:grid;place-items:center;border:2px solid #67E8F9;border-radius:10px;background:rgba(11,18,32,.85);font-size:clamp(15px,4vw,36px);line-height:1}
+#word b.on{background:#F8FAFC;color:#0F172A;border-color:#F8FAFC;animation:p .35s}#word b.sp{border:0;background:none;flex-basis:20px}@keyframes p{from{transform:rotateX(90deg)}}
+#clue{position:relative;z-index:1;font-size:clamp(15px,2.4vw,20px);margin:20px 0 4px}#say{position:relative;z-index:1;min-height:3em;margin:0;color:#67E8F9}
+#keys{display:grid;grid-template-columns:repeat(13,1fr);gap:7px;margin:16px 0}@media(max-width:620px){#keys{grid-template-columns:repeat(7,1fr)}#lights{height:110px}}
+button{font:inherit;font-weight:700;color:#F8FAFC;background:#4C1D95;border:2px solid rgba(196,181,253,.5);border-radius:10px;min-height:46px;cursor:pointer;padding:4px 12px}#keys button{padding:0}button:hover:enabled{border-color:#FBBF24}
+button:disabled{cursor:default;background:#111C30;color:#7C8BA1;border-color:#24344F}button.hit:disabled{background:#0E7490;color:#fff}:focus-visible{outline:3px solid #22D3EE;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}[hidden]{display:none}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main><nav><h1>Light the Stage</h1><span id="sc"></span></nav>
+<div id="st"><div id="lights" aria-hidden="true"></div><div id="word" role="img"></div><p id="clue"></p><p id="say" role="status"></p></div>
+<div id="keys" role="group" aria-label="Letters"></div><div class="row"><button id="next" hidden>Next word</button><a href="https://github.com/AnanyaShukla0007">Back to my GitHub</a></div></main>
+<script>
+const W=[["ENCORE", "What the crowd shouts when once was not enough"], ["EMBEDDING", "Meaning, squeezed into a list of numbers"], ["CHOREOGRAPHY", "Version control for footwork"], ["SATELLITE", "It photographs the Sundarbans without getting wet"], ["METAPHOR", "Says one thing is another, and gets away with it"], ["RETRIEVAL", "The R in RAG"], ["SPOTLIGHT", "Everyone wants it until it is on them"], ["CONTAINER", "Why it finally works on every machine"], ["SOLILOQUY", "Talking to yourself, but with an audience"], ["PIPELINE", "Data goes in one end, hopefully comes out the other"], ["APPLAUSE", "The human version of a 200 OK"], ["TRANSFORMER", "Attention is all it needs"], ["OPEN MIC", "Anyone can sign up, courage not included"], ["REGRESSION", "A line through the dots, or last week's bug returning"], ["BACKSTAGE", "Where the real production environment is"], ["NARRATOR", "Knows how it ends and will not say"], ["DEPENDENCY", "Someone else's code, now your problem"], ["REHEARSAL", "Staging, for performers"], ["DASHBOARD", "Where a million rows become one opinion"], ["CLIFFHANGER", "The chapter ends, your bedtime does not"]],$=i=>document.getElementById(i);let n=0,hit,miss,done,score=0,best=0;try{best=+localStorage.stageBest||0}catch{}
+for(let i=0;i<6;i++)$('lights').append(document.createElement('i'));
+for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){const b=document.createElement('button');b.textContent=c;b.onclick=()=>play(c);$('keys').append(b)}
+function start(){hit=[];miss=[];done=false;$('say').textContent='Pick a letter. Six misses and it is a blackout.';draw()}
+function draw(){const w=W[n][0];$('clue').textContent=W[n][1];$('word').innerHTML=[...w].map(c=>c===' '?'<b class="sp"></b>':hit.includes(c)||done?`<b class="on">${c}</b>`:'<b></b>').join('');
+  $('word').setAttribute('aria-label',[...w].map(c=>c===' '?'space':hit.includes(c)||done?c:'blank').join(' '));
+  [...$('lights').children].forEach((l,i)=>l.classList.toggle('off',i>=6-miss.length));[...$('keys').children].forEach(b=>{const c=b.textContent;b.disabled=done||hit.includes(c)||miss.includes(c);b.classList.toggle('hit',hit.includes(c))});
+  $('next').hidden=!done;$('sc').textContent=`Score ${score} · Best ${best}`}
+function play(c){if(done||hit.includes(c)||miss.includes(c))return;const w=W[n][0],k=[...w].filter(x=>x===c).length;
+  if(k){hit.push(c);score+=k;if([...w].every(x=>x===' '||hit.includes(x))){done=true;score+=6-miss.length;$('say').textContent=`${w}! ${6-miss.length} light${miss.length===5?'':'s'} left, so that's ${6-miss.length} bonus.`}else $('say').textContent=`${c} is in the word.`}
+  else{miss.push(c);const l=6-miss.length;if(!l){done=true;$('say').textContent=`Blackout. The word was ${w}. Your score starts over.`}else $('say').textContent=`No ${c}. ${l} light${l===1?'':'s'} left.`}
+  if(score>best){best=score;try{localStorage.stageBest=best}catch{}}draw();if(done){if(miss.length===6)score=0;$('next').focus()}}
+$('next').onclick=()=>{n=(n+1)%W.length;start()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toUpperCase();if(/^[A-Z]$/.test(c))play(c)});
+start();const l=new URLSearchParams(location.search).get('l')||'';if(/^[A-Z]$/i.test(l))play(l.toUpperCase());
+</script></body></html>
