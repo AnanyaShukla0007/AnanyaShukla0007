@@ -30,7 +30,7 @@ def cut(s, n): return s if len(s) <= n else s[:n - 1].rstrip() + "…"
 
 def draw(tracks):
     t = tracks[0] if tracks else None
-    top, sub, tag = (cut(t["name"], 30), cut(t["artist"], 40), "LAST PLAYED ON SPOTIFY") if t else ("Ananya's Spotify", "Press play to tune in", "88.1 SPOTIFY")
+    top, sub, tag = (cut(t["name"], 30), cut(t["artist"], 40), "RECENTLY PLAYED ARTIST" if t.get("kind") == "artist" else "LAST PLAYED ON SPOTIFY") if t else ("Ananya's Spotify", "Press play to tune in", "88.1 SPOTIFY")
     o = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="330" viewBox="0 0 1180 330" role="img" aria-label="A radio. {X(tag.capitalize())}: {X(top)}, {X(sub)}. Select to play" font-family="{MONO}">
 <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C1D95"/><stop offset="1" stop-color="#2E1065"/></linearGradient><pattern id="g" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3.2" fill="#12082B"/></pattern></defs>
 <path d="M210 40Q220 8 260 8H920Q960 8 970 40" fill="none" stroke="#64748B" stroke-width="9"/>

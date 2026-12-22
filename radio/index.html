@@ -23,19 +23,19 @@ button:hover{border-color:#FBBF24}:focus-visible{outline:3px solid #22D3EE;outli
 <script src="now.js"></script><script>
 const $=i=>document.getElementById(i),NOW_=window.NOW||[],PROFILE='https://open.spotify.com/user/31bjz54dyzjaz624wsxutqdrsth4';
 const S=[[88.1,'Spotify',"Ananya's Spotify",'What I listen to',PROFILE],[91.5,'LinkedIn','LinkedIn','The professional broadcast','https://www.linkedin.com/in/ananya-shukla26'],[94.7,'GitHub','GitHub','Code, live from the repo','https://github.com/AnanyaShukla0007'],[98.3,'Portfolio','Portfolio','Projects, stage videos and more','https://ananya-shukla-portfolio.vercel.app/'],[102.6,'Graphs','My work in graphs','Drag things around','../graphs/'],[106.4,'Email','Say hello','ananyashukla0307@gmail.com','mailto:ananyashukla0307@gmail.com']];
-let cur=0,song=0,ctl=null,ready=false,want=false,ac;
+let cur=0,song=0,ctl=null,ready=false,want=new URLSearchParams(location.search).has('play'),ac;
 for(let i=0;i<30;i++){const b=document.createElement('i');b.style.setProperty('--h',(.25+(i*37%70)/100).toFixed(2));b.style.animationDuration=.45+(i*13%60)/100+'s';$('eq').append(b)}
 S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<small>${s[0]}</small>${s[1]}`;b.onclick=()=>tune(i);$('pre').append(b)});
 const live=()=>cur===0&&NOW_[song],on=v=>{$('r').classList.toggle('on',v);if(cur===0&&live()?.uri)$('play').textContent=v?'Pause':'Play'};
 function hiss(){try{ac??=new AudioContext();const n=ac.sampleRate*.22|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.04;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}catch{}}
-function paint(){const s=S[cur],n=live();$('tag').textContent=n?(song?'RECENTLY PLAYED ON SPOTIFY':'LAST PLAYED ON SPOTIFY'):`${s[0]} FM`;$('t').textContent=n?n.name:s[2];$('s').textContent=n?n.artist:s[3];$('mhz').textContent=(+$('d').value).toFixed(1)+' FM';
+function paint(){const s=S[cur],n=live();$('tag').textContent=n?(n.kind==='artist'?'RECENTLY PLAYED ARTIST':song?'RECENTLY PLAYED ON SPOTIFY':'LAST PLAYED ON SPOTIFY'):`${s[0]} FM`;$('t').textContent=n?n.name:s[2];$('s').textContent=n?n.artist:s[3];$('mhz').textContent=(+$('d').value).toFixed(1)+' FM';
   $('play').textContent=cur===0?'Play':'Open';[...$('pre').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));$('box').hidden=$('list').hidden=cur!==0}
 function tune(i,quiet){if(!quiet)hiss();if(i!==cur&&ctl&&cur===0)ctl.pause();cur=i;$('d').value=S[i][0];$('msg').hidden=true;on(false);paint()}
 $('d').oninput=()=>{const v=+$('d').value;$('mhz').textContent=v.toFixed(1)+' FM';const i=S.reduce((a,s,k)=>Math.abs(s[0]-v)<Math.abs(S[a][0]-v)?k:a,0);if(i!==cur&&Math.abs(S[i][0]-v)<.8){const keep=v;tune(i);$('d').value=keep}};
 $('d').onchange=()=>tune(cur,true);
 const go=u=>u.startsWith('mailto:')?location.href=u:window.open(u,'_blank','noopener');
 $('play').onclick=()=>{const n=live();if(cur!==0)return go(S[cur][4]);if(!n)return go(PROFILE);if(!n.uri)return go(n.url);
-  if(ready)ctl.togglePlay();else{want=true;$('msg').hidden=false;$('msg').innerHTML='Warming up. If nothing plays, <a target="_blank" rel="noopener">open the song in Spotify</a>.';$('msg').querySelector('a').href=n.url}};
+  if(ready)ctl.togglePlay();else{want=true;$('msg').hidden=false;$('msg').innerHTML='Warming up. If nothing plays, <a target="_blank" rel="noopener">open it in Spotify</a>.';$('msg').querySelector('a').href=n.url}};
 function pick(i){song=i;paint();const n=NOW_[i];if(n.uri&&ready){ctl.loadUri(n.uri);ctl.play()}else if(!n.uri)go(n.url);else want=true}
 NOW_.forEach((n,i)=>{const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.textContent=n.name+' ';s.textContent=n.artist;b.append(s);b.onclick=()=>pick(i);l.append(b);$('list').append(l)});
 if(NOW_[0]?.uri){window.onSpotifyIframeApiReady=api=>api.createController($('sp'),{uri:NOW_[song].uri,width:'100%',height:152},c=>{ctl=c;c.addListener('ready',()=>{ready=true;$('msg').hidden=true;if(want){want=false;c.play()}});c.addListener('playback_update',e=>on(!e.data.isPaused))});
