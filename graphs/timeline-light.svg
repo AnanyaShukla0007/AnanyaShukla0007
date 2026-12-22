@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="350" viewBox="0 0 1180 350" role="img" aria-label="Timeline: Google Data Analytics June to August 2024. Club Literario president 2025 to 2026. Angaar Batch generative AI July to September 2025. Capgemini .NET December 2025 to May 2026 and August 2026. B.Tech AI and ML, finished June 2026" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace"><rect x="1" y="1" width="1178" height="348" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-opacity=".25"/><text x="28" y="42" font-size="21" font-weight="700" fill="#0F172A">Where I&#x27;ve been</text><text x="1152" y="42" font-size="17" text-anchor="end" fill="#475569"></text>
+<path d="M75 66V304" stroke="#E2E8F0" stroke-width="1.5"/><text x="75" y="330" font-size="17" text-anchor="middle" fill="#475569">Jul 2024</text>
+<path d="M288 66V304" stroke="#E2E8F0" stroke-width="1.5"/><text x="288" y="330" font-size="17" text-anchor="middle" fill="#475569">Jan 2025</text>
+<path d="M501 66V304" stroke="#E2E8F0" stroke-width="1.5"/><text x="501" y="330" font-size="17" text-anchor="middle" fill="#475569">Jul 2025</text>
+<path d="M714 66V304" stroke="#E2E8F0" stroke-width="1.5"/><text x="714" y="330" font-size="17" text-anchor="middle" fill="#475569">Jan 2026</text>
+<path d="M927 66V304" stroke="#E2E8F0" stroke-width="1.5"/><text x="927" y="330" font-size="17" text-anchor="middle" fill="#475569">Jul 2026</text>
+<defs><linearGradient id="f0"><stop offset="0" stop-color="#7C3AED" stop-opacity=".1"/><stop offset=".25" stop-color="#7C3AED"/><stop offset="1" stop-color="#7C3AED"/><stop offset="1" stop-color="#7C3AED" stop-opacity="1"/></linearGradient><linearGradient id="f3"><stop offset="0" stop-color="#DB2777" stop-opacity=".1"/><stop offset=".25" stop-color="#DB2777"/><stop offset="0.75" stop-color="#DB2777"/><stop offset="1" stop-color="#DB2777" stop-opacity="0.1"/></linearGradient></defs>
+<rect x="40" y="78" width="887" height="30" rx="8" fill="url(#f0)"><animate attributeName="width" values="0;0;887" keyTimes="0;0.200;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1" dur="1.00s" fill="freeze"/></rect>
+<text x="484" y="99" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">B.Tech, AI and ML · GLA University</text>
+<rect x="288" y="124" width="639" height="30" rx="8" fill="url(#f3)"><animate attributeName="width" values="0;0;639" keyTimes="0;0.407;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1" dur="1.35s" fill="freeze"/></rect>
+<text x="608" y="145" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">President · Club Literario</text>
+<rect x="40" y="170" width="106" height="30" rx="8" fill="#D97706"><animate attributeName="width" values="0;0;106" keyTimes="0;0.529;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1" dur="1.70s" fill="freeze"/></rect>
+<text x="158" y="191" font-size="18" text-anchor="start" fill="#0F172A" font-weight="400">Google Data Analytics</text>
+<rect x="501" y="216" width="106" height="30" rx="8" fill="#0891B2"><animate attributeName="width" values="0;0;106" keyTimes="0;0.610;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1" dur="2.05s" fill="freeze"/></rect>
+<text x="620" y="237" font-size="18" text-anchor="start" fill="#0F172A" font-weight="400">Generative AI · Angaar Batch</text>
+<rect x="679" y="262" width="213" height="30" rx="8" fill="#7C3AED"><animate attributeName="width" values="0;0;213" keyTimes="0;0.667;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1" dur="2.40s" fill="freeze"/></rect>
+<rect x="963" y="262" width="35" height="30" rx="8" fill="#7C3AED"><animate attributeName="width" values="0;0;35" keyTimes="0;0.667;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1" dur="2.40s" fill="freeze"/></rect>
+<text x="667" y="283" font-size="18" text-anchor="end" fill="#0F172A" font-weight="400">.NET full stack · Capgemini</text>
+</svg>
