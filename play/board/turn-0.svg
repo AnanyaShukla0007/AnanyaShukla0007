@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="400" viewBox="0 0 1180 400" role="img" aria-label="Light the Stage. 6 of 6 lights on. Word: blank blank blank blank blank blank. Clue: What the crowd shouts when once was not enough" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A" stop-opacity=".42"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B21B6"/><stop offset=".5" stop-color="#3B1580"/><stop offset="1" stop-color="#5B21B6"/></linearGradient>
+<pattern id="f" width="36" height="400" patternUnits="userSpaceOnUse"><rect width="36" height="400" fill="url(#c)"/></pattern>
+<clipPath id="r"><rect width="1180" height="400" rx="20"/></clipPath></defs>
+<g clip-path="url(#r)"><rect width="1180" height="400" fill="#07111F"/><path d="M0 330H1180V400H0Z" fill="#0F1D33"/><path d="M0 330H1180" stroke="#22D3EE" stroke-opacity=".3"/>
+<path d="M201 50L120 352H310L229 50Z" fill="url(#b)"><animate attributeName="opacity" values="1;.72;1" dur="4s" repeatCount="indefinite"/></path>
+<path d="M215 0V24" stroke="#64748B" stroke-width="3"/><path d="M202 24H228L233 50H197Z" fill="#334155"/><ellipse cx="215" cy="50" rx="17" ry="5" fill="#FDE68A" stroke="#475569"/>
+<path d="M351 50L270 352H460L379 50Z" fill="url(#b)"><animate attributeName="opacity" values="1;.72;1" dur="5s" repeatCount="indefinite"/></path>
+<path d="M365 0V24" stroke="#64748B" stroke-width="3"/><path d="M352 24H378L383 50H347Z" fill="#334155"/><ellipse cx="365" cy="50" rx="17" ry="5" fill="#FDE68A" stroke="#475569"/>
+<path d="M501 50L420 352H610L529 50Z" fill="url(#b)"><animate attributeName="opacity" values="1;.72;1" dur="6s" repeatCount="indefinite"/></path>
+<path d="M515 0V24" stroke="#64748B" stroke-width="3"/><path d="M502 24H528L533 50H497Z" fill="#334155"/><ellipse cx="515" cy="50" rx="17" ry="5" fill="#FDE68A" stroke="#475569"/>
+<path d="M651 50L570 352H760L679 50Z" fill="url(#b)"><animate attributeName="opacity" values="1;.72;1" dur="4s" repeatCount="indefinite"/></path>
+<path d="M665 0V24" stroke="#64748B" stroke-width="3"/><path d="M652 24H678L683 50H647Z" fill="#334155"/><ellipse cx="665" cy="50" rx="17" ry="5" fill="#FDE68A" stroke="#475569"/>
+<path d="M801 50L720 352H910L829 50Z" fill="url(#b)"><animate attributeName="opacity" values="1;.72;1" dur="5s" repeatCount="indefinite"/></path>
+<path d="M815 0V24" stroke="#64748B" stroke-width="3"/><path d="M802 24H828L833 50H797Z" fill="#334155"/><ellipse cx="815" cy="50" rx="17" ry="5" fill="#FDE68A" stroke="#475569"/>
+<path d="M951 50L870 352H1060L979 50Z" fill="url(#b)"><animate attributeName="opacity" values="1;.72;1" dur="6s" repeatCount="indefinite"/></path>
+<path d="M965 0V24" stroke="#64748B" stroke-width="3"/><path d="M952 24H978L983 50H947Z" fill="#334155"/><ellipse cx="965" cy="50" rx="17" ry="5" fill="#FDE68A" stroke="#475569"/>
+<path d="M0 0H96Q112 210 66 400H0Z" fill="url(#f)"/><path d="M1180 0H1084Q1068 210 1114 400H1180Z" fill="url(#f)"/>
+<rect x="378.0" y="140" width="64.0" height="78" rx="10" fill="#0B1220" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity=".7" stroke-width="1.5"/>
+<rect x="450.0" y="140" width="64.0" height="78" rx="10" fill="#0B1220" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity=".7" stroke-width="1.5"/>
+<rect x="522.0" y="140" width="64.0" height="78" rx="10" fill="#0B1220" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity=".7" stroke-width="1.5"/>
+<rect x="594.0" y="140" width="64.0" height="78" rx="10" fill="#0B1220" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity=".7" stroke-width="1.5"/>
+<rect x="666.0" y="140" width="64.0" height="78" rx="10" fill="#0B1220" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity=".7" stroke-width="1.5"/>
+<rect x="738.0" y="140" width="64.0" height="78" rx="10" fill="#0B1220" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity=".7" stroke-width="1.5"/>
+<text x="590" y="268" font-size="21" text-anchor="middle" fill="#F8FAFC">What the crowd shouts when once was not enough</text>
+<text x="590" y="304" font-size="17" text-anchor="middle" fill="#CBD5E1">6 of 6 lights on</text>
+<text x="590" y="372" font-size="17" text-anchor="middle" fill="#67E8F9">The stage is yours. Call the first letter.</text></g></svg>
