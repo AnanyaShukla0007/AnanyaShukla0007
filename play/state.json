@@ -1,10 +1,14 @@
 {
  "word": 0,
- "hits": [],
+ "hits": [
+  "E"
+ ],
  "misses": [],
- "turn": 0,
- "seen": 0,
- "last": "",
+ "turn": 1,
+ "seen": 1,
+ "last": "@AnanyaShukla0007 found E",
  "wins": 0,
- "score": {}
+ "score": {
+  "AnanyaShukla0007": 2
+ }
 }
