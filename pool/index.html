@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break Shot by Ananya Shukla</title>
+<meta name="description" content="Pot a ball, open a project. A pool table that doubles as a resume.">
+<style>
+:root{--bg:#07111F;--panel:#0F1D33;--txt:#F8FAFC;--mut:#A3B3C9;--line:#274060;--cy:#22D3EE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+h1{font-size:26px;margin:0}a{color:var(--cy)}
+#stat{color:var(--mut)}
+canvas{display:block;margin:0 auto;touch-action:none;cursor:crosshair;border-radius:22px;max-width:100%}
+canvas:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+#say{min-height:3.2em;margin:12px 0;color:var(--mut)}
+#rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+#rack li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:112px;color:var(--mut)}
+#rack li.in{background:var(--panel);color:var(--txt)}
+#rack b{display:flex;gap:10px;align-items:center}
+#rack p{margin:6px 0 0;font-size:14px}
+.n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#0B1220;background:#F8FAFC;border:5px solid var(--c)}
+button{font:inherit;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--cy)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 20px}
+</style>
+</head>
+<body><main>
+<header><h1>Break Shot</h1><span id="stat">Shots 0 · Potted 0 of 8</span></header>
+<canvas id="t" tabindex="0" aria-label="Pool table. Drag back and release to shoot, or use the arrow keys to aim and set power, and space to shoot."></canvas>
+<p id="say" role="status">Drag back from anywhere on the table and let go to shoot. On a keyboard, left and right aim, up and down set power, space shoots.</p>
+<div class="row"><button id="again">Rack again</button><a href="https://github.com/AnanyaShukla0007">Back to my GitHub</a></div>
+<ul id="rack"></ul>
+</main>
+<script>
+const W=960,H=480,B=34,R=13,PR=26,cv=document.getElementById('t'),g=cv.getContext('2d'),$=i=>document.getElementById(i);
+const L=B,T=B,X=W-B,Y=H-B;
+const P=[[L-2,T-2],[W/2,T-9],[X+2,T-2],[L-2,Y+2],[W/2,Y+9],[X+2,Y+2]];
+const BALLS=[
+ [1,'#FBBF24','BharatClaim','Checks health insurance settlements against IRDAI rules and drafts the appeal.','https://bharatclaim.onrender.com/'],
+ [2,'#60A5FA','ParkEase','Full-stack parking slots and bookings in ASP.NET Core and Angular.','https://parkease-lemon.vercel.app/'],
+ [3,'#F87171','TerraWatch','Satellite land-cover change, mapped over 3D terrain.','https://terrawatch-lacf.onrender.com/'],
+ [4,'#C084FC','RAG Scraper','Ask questions of a web page or PDF, all inside the browser.','https://rag-scraper-ananya.onrender.com/'],
+ [5,'#FB923C','Capgemini','.NET APIs, JWT auth and Angular modules.'],
+ [6,'#4ADE80','Club Literario','President of a 100+ member literary society: debates, quizzes, open mics.'],
+ [7,'#F472B6','IBM ICE Day','Coordinated the technical fest, then danced on its stage.'],
+ [8,'#475569','The 8-ball','You cleared my resume. Come say hello.','mailto:ananyashukla0307@gmail.com']];
+let b,shots,aim=0,pow=.55,drag=null,moving,over,vert=false,scr=1,last=0,acc=0,scratch,early;
+const cue=()=>b[0],live=()=>b.filter(o=>!o.in);
+function rack(){
+  b=[{n:0,x:W*.25,y:H/2,vx:0,vy:0}];
+  const o=[1,6,3,4,8,2,7,5],s=[[0,0],[1,-1],[1,1],[2,-2],[2,0],[2,2],[3,-1],[3,1]];
+  o.forEach((n,i)=>b.push({n,x:W*.67+s[i][0]*(R*1.75),y:H/2+s[i][1]*(R+.4),vx:0,vy:0}));
+  shots=0;moving=over=scratch=early=false;aim=0;list();stat();
+}
+function stat(){$('stat').textContent=`Shots ${shots} · Potted ${b.filter(o=>o.n&&o.in).length} of 8`}
+function list(){
+  $('rack').innerHTML=BALLS.map(([n,c,t,d,u])=>{const i=b.find(o=>o.n===n).in;
+    return `<li class="${i?'in':''}" style="--c:${c}"><b><span class="n">${n}</span>${i?t:n===8?'Save for last':'Still on the table'}</b>${i?`<p>${d}${u?` <a href="${u}"${u[0]==='h'?' target="_blank" rel="noopener"':''}>${u[0]==='h'?'Open it':'Email me'}</a>`:''}</p>`:''}</li>`}).join('');
+}
+function shoot(){if(moving||over||pow<.04)return;const v=pow*1500;cue().vx=Math.cos(aim)*v;cue().vy=Math.sin(aim)*v;shots++;moving=true;stat();$('say').textContent='';}
+function pot(o){
+  o.in=true;o.vx=o.vy=0;
+  if(!o.n){scratch=true;return}
+  if(o.n===8&&b.some(q=>q.n&&q.n<8&&!q.in)){early=true;return}
+  const q=BALLS[o.n-1];$('say').textContent=`Potted ${o.n}: ${q[2]}. ${q[3]}`;stat();list();
+}
+function spot(o,x,y){o.in=false;o.vx=o.vy=0;o.x=x;o.y=y;let k=0;
+  while(live().some(q=>q!==o&&Math.hypot(q.x-o.x,q.y-o.y)<2*R+1)&&k++<200){o.y=T+R+Math.random()*(Y-T-2*R);o.x=x+(Math.random()-.5)*120}}
+function step(h){
+  const a=live();
+  for(const o of a){const v=Math.hypot(o.vx,o.vy);if(v){const n=Math.max(0,v-(150+v*.35)*h);o.vx*=n/v;o.vy*=n/v}o.x+=o.vx*h;o.y+=o.vy*h}
+  for(const o of a){
+    if(P.some(p=>Math.hypot(o.x-p[0],o.y-p[1])<PR)){pot(o);continue}
+    if(o.x<L+R){o.x=L+R;o.vx=Math.abs(o.vx)*.8}else if(o.x>X-R){o.x=X-R;o.vx=-Math.abs(o.vx)*.8}
+    if(o.y<T+R){o.y=T+R;o.vy=Math.abs(o.vy)*.8}else if(o.y>Y-R){o.y=Y-R;o.vy=-Math.abs(o.vy)*.8}
+  }
+  for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+    const p=a[i],q=a[j];if(p.in||q.in)continue;
+    const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1e-6;if(d>=2*R)continue;
+    const nx=dx/d,ny=dy/d,s=(2*R-d)/2;p.x-=nx*s;p.y-=ny*s;q.x+=nx*s;q.y+=ny*s;
+    const r=(p.vx-q.vx)*nx+(p.vy-q.vy)*ny;if(r>0){const k=r*.97;p.vx-=k*nx;p.vy-=k*ny;q.vx+=k*nx;q.vy+=k*ny}
+  }
+}
+function settle(){
+  moving=false;let m='';
+  if(early){spot(b.find(o=>o.n===8),W*.67,H/2);early=false;m='The 8-ball goes last, so it is back on the table. '}
+  if(scratch){spot(cue(),W*.25,H/2);scratch=false;m+='The cue ball went in. It is back at the start. '}
+  if(b.find(o=>o.n===8).in){over=true;$('say').textContent=`Table cleared in ${shots} shots. Rack again and beat it, or send me your score.`;return}
+  if(m)$('say').textContent=m;
+}
+function tick(t){
+  acc+=Math.min(.05,(t-last)/1000||0);last=t;
+  if(moving){while(acc>1/600){step(1/600);acc-=1/600}if(!live().some(o=>o.vx||o.vy))settle()}else acc=0;
+  draw();requestAnimationFrame(tick);
+}
+function fit(){
+  vert=innerWidth<640;const w=Math.min(1008,document.querySelector('main').clientWidth-32),d=devicePixelRatio||1;
+  const cw=vert?Math.min(w,(innerHeight-190)/2):w;scr=cw/(vert?H:W);
+  cv.width=Math.round((vert?H:W)*scr*d);cv.height=Math.round((vert?W:H)*scr*d);cv.style.width=(vert?H:W)*scr+'px';cv.style.height=(vert?W:H)*scr+'px';
+}
+function ball(o){
+  g.save();g.translate(o.x,o.y);
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.arc(2,3,R,0,7);g.fill();
+  g.fillStyle=o.n?BALLS[o.n-1][1]:'#F8FAFC';if(o.n===8)g.fillStyle='#0B1220';g.beginPath();g.arc(0,0,R,0,7);g.fill();
+  if(o.n){if(vert)g.rotate(-Math.PI/2);g.fillStyle='#F8FAFC';g.beginPath();g.arc(0,0,7.5,0,7);g.fill();g.fillStyle='#0B1220';g.font='700 11px ui-monospace,Menlo,Consolas,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(o.n,0,.5)}
+  g.restore();
+}
+function draw(){
+  const d=cv.width/(vert?H:W);
+  if(vert)g.setTransform(0,d,-d,0,cv.width,0);else g.setTransform(d,0,0,d,0,0);
+  g.fillStyle='#1B2A44';g.fillRect(0,0,W,H);
+  g.fillStyle='#0F766E';g.fillRect(L,T,X-L,Y-T);
+  g.strokeStyle='#0B5A54';g.lineWidth=4;g.strokeRect(L,T,X-L,Y-T);
+  g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1.5;g.beginPath();g.moveTo(W*.25,T);g.lineTo(W*.25,Y);g.stroke();
+  g.fillStyle='#050A14';for(const p of P){g.beginPath();g.arc(p[0],p[1],22,0,7);g.fill()}
+  if(!moving&&!over){
+    const c=cue(),ux=Math.cos(aim),uy=Math.sin(aim);let best=1e9,hit=null;
+    for(const o of live()){if(!o.n)continue;const dx=o.x-c.x,dy=o.y-c.y,t=dx*ux+dy*uy,p2=dx*dx+dy*dy-t*t;if(t>0&&p2<4*R*R){const s=t-Math.sqrt(4*R*R-p2);if(s<best){best=s;hit=o}}}
+    const tx=ux>0?(X-R-c.x)/ux:ux<0?(L+R-c.x)/ux:1e9,ty=uy>0?(Y-R-c.y)/uy:uy<0?(T+R-c.y)/uy:1e9;
+    if(Math.min(tx,ty)<best){best=Math.min(tx,ty);hit=null}
+    const ex=c.x+ux*best,ey=c.y+uy*best;
+    g.strokeStyle='rgba(255,255,255,.75)';g.setLineDash([7,7]);g.beginPath();g.moveTo(c.x,c.y);g.lineTo(ex,ey);g.stroke();g.setLineDash([]);
+    g.beginPath();g.arc(ex,ey,R,0,7);g.stroke();
+    if(hit){const a=Math.atan2(hit.y-ey,hit.x-ex);g.beginPath();g.moveTo(hit.x,hit.y);g.lineTo(hit.x+Math.cos(a)*60,hit.y+Math.sin(a)*60);g.stroke()}
+    const q=R+6+pow*70;g.lineCap='round';g.strokeStyle='#FCD34D';g.lineWidth=6;g.beginPath();g.moveTo(c.x-ux*q,c.y-uy*q);g.lineTo(c.x-ux*(q+190),c.y-uy*(q+190));g.stroke();g.lineCap='butt';
+  }
+  live().forEach(ball);
+  g.fillStyle='rgba(255,255,255,.14)';g.fillRect(W/2-120,H-14,240,6);g.fillStyle='#FCD34D';g.fillRect(W/2-120,H-14,240*pow,6);
+}
+const at=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/scr,y=(e.clientY-r.top)/scr;return vert?[y,H-x]:[x,y]};
+cv.onpointerdown=e=>{if(moving||over)return;cv.setPointerCapture(e.pointerId);drag=at(e);pow=0};
+cv.onpointermove=e=>{if(!drag)return;const p=at(e),dx=drag[0]-p[0],dy=drag[1]-p[1],l=Math.hypot(dx,dy);if(l>6)aim=Math.atan2(dy,dx);pow=Math.min(1,Math.max(0,l-6)/230)};
+cv.onpointerup=()=>{if(!drag)return;drag=null;if(pow>=.04)shoot();pow=.55};
+cv.onpointercancel=()=>{drag=null;pow=.55};
+cv.onkeydown=e=>{const k=e.key,f=e.shiftKey?.005:.03,s=vert?-1:1;
+  if(k==='ArrowLeft')aim-=f*s;else if(k==='ArrowRight')aim+=f*s;else if(k==='ArrowUp')pow=Math.min(1,pow+.04);else if(k==='ArrowDown')pow=Math.max(.04,pow-.04);else if(k===' ')shoot();else return;e.preventDefault()};
+$('again').onclick=()=>{rack();$('say').textContent='Fresh rack. Your break.'};
+addEventListener('resize',fit);rack();fit();requestAnimationFrame(tick);
+</script></body></html>
