@@ -1,7 +1,8 @@
 """Fetch the last songs played and redraw the radio. Standard library only.
 
-Spotify: SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
-or Last.fm: LASTFM_USER, LASTFM_KEY. With neither set it only redraws.
+ListenBrainz: put the username in radio/user.js (free, no keys)
+Or Spotify Premium: SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
+or Last.fm: LASTFM_USER, LASTFM_KEY. With none set it only redraws.
 """
 import base64, json, os, re, urllib.parse, urllib.request
 from html import escape as X
@@ -25,6 +26,16 @@ def lastfm():
     for t in get("https://ws.audioscrobbler.com/2.0/?" + q)["recenttracks"]["track"]:
         n, a = t["name"], t["artist"]["#text"]
         yield {"name": n, "artist": a, "uri": "", "url": "https://open.spotify.com/search/" + urllib.parse.quote(f"{n} {a}")}
+
+def lb_user():
+    m = re.search(r"'([\w .-]*)'", (H / "user.js").read_text()) if (H / "user.js").exists() else None
+    return m[1] if m else ""
+
+def listenbrainz():
+    for l in get(f"https://api.listenbrainz.org/1/user/{urllib.parse.quote(lb_user())}/listens?count=40", **{"User-Agent": "ananya-profile-radio/1.0"})["payload"]["listens"]:
+        m = l["track_metadata"]; n, a = m["track_name"], m["artist_name"]
+        k = re.search(r"open\.spotify\.com/track/(\w{22})", (m.get("additional_info") or {}).get("spotify_id") or "")
+        yield {"name": n, "artist": a, "uri": "spotify:track:" + k[1] if k else "", "url": "https://" + k[0] if k else "https://open.spotify.com/search/" + urllib.parse.quote(f"{n} {a}")}
 
 def cut(s, n): return s if len(s) <= n else s[:n - 1].rstrip() + "…"
 
@@ -53,11 +64,11 @@ def buttons():
 
 def main():
     f = H / "now.js"; old = json.loads(re.sub(r"^window\.\w+=", "", f.read_text())) if f.exists() else []
-    src = spotify if E("SPOTIFY_REFRESH_TOKEN") else lastfm if E("LASTFM_KEY") else None
+    src = listenbrainz if lb_user() else spotify if E("SPOTIFY_REFRESH_TOKEN") else lastfm if E("LASTFM_KEY") else None
     tracks = []
     for t in (src() if src else []):
         if all((t["name"], t["artist"]) != (q["name"], q["artist"]) for q in tracks): tracks.append(t)
     tracks = tracks[:8] or old
     f.write_text("window.NOW=" + json.dumps(tracks) + "\n"); draw(tracks); buttons()
-    print(f"{len(tracks)} songs" if src else "No Spotify or Last.fm secrets yet, so the radio opens the profile instead")
+    print(f"{len(tracks)} songs" if src else "Nothing connected yet, so the last saved songs stay")
 if __name__ == "__main__": main()
