@@ -28,10 +28,12 @@ let cur=0,song=0,ctl=null,ready=false,want=new URLSearchParams(location.search).
 const API='https://ananya-shukla-portfolio.vercel.app/api/radio',HOME='https://github.com/AnanyaShukla0007';
 let last=null,armed=false;try{last=JSON.parse(localStorage.getItem('radio-last'))}catch{}
 async function shared(){try{const s=await(await fetch(API+'?json',{signal:AbortSignal.timeout(4000)})).json();if(!s?.id)return;const uri='spotify:track:'+s.id,a=s.artist.split(', '),n=NOW_.find(n=>n.uri===uri)||NOW_.find(n=>n.kind==='artist'&&a.includes(n.name))||NOW_.find(n=>a.includes(n.artist));if(n)last={pick:n.uri,uri,name:s.name,artist:s.artist}}catch{}}
-// the browser's Back would show the profile as it was before the song changed, so go there fresh
-function arm(){if(!armed&&document.referrer.startsWith('https://github.com/')){armed=true;history.pushState(0,'')}}
-addEventListener('popstate',()=>{if(armed)location.replace(HOME)});
-const keep=()=>{try{localStorage.setItem('radio-last',JSON.stringify(last))}catch{}fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:last.uri.slice(14)})}).catch(()=>{});arm()},mine=n=>last&&n&&last.pick===n.uri?last:null;
+// Spotify's player adds its own Back steps, and Back would show the profile as it was before the song changed.
+// So one Back from here always goes to a fresh profile.
+function arm(){if(armed!==history.length&&document.referrer.startsWith('https://github.com/')){history.pushState(0,'');armed=history.length}}
+const first=history.length;let going=false;
+addEventListener('popstate',()=>{if(!armed||going)return;going=true;const n=first-armed+1;if(n<0)history.go(n);setTimeout(()=>location.replace(HOME),n<0?120:0)});
+const keep=()=>{try{localStorage.setItem('radio-last',JSON.stringify(last))}catch{}fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:last.uri.slice(14)})}).catch(()=>{})},mine=n=>last&&n&&last.pick===n.uri?last:null;
 for(let i=0;i<30;i++){const b=document.createElement('i');b.style.setProperty('--h',(.25+(i*37%70)/100).toFixed(2));b.style.animationDuration=.45+(i*13%60)/100+'s';$('eq').append(b)}
 S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<small>${s[0]}</small>${s[1]}`;b.onclick=()=>tune(i);$('pre').append(b)});
 const live=()=>cur===0&&NOW_[song],on=v=>{$('r').classList.toggle('on',v);if(cur===0&&live()?.uri)$('play').textContent=v?'Pause':'Play'};
@@ -47,7 +49,7 @@ $('play').onclick=()=>{const n=live();if(cur!==0)return go(S[cur][4]);if(!n)retu
 function pick(i){song=i;paint();const n=NOW_[i];if(n.uri&&ready){ctl.loadUri(n.uri);ctl.play()}else if(!n.uri)go(n.url);else want=true}
 function list(){$('list').textContent='';NOW_.forEach((n,i)=>{const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.textContent=n.name+' ';s.textContent=n.artist;b.append(s);b.onclick=()=>pick(i);l.append(b);$('list').append(l)})}
 // Spotify says which track is really playing, so an artist station can show the song too
-async function heard(uri){const n=live(),id=(uri||'').match(/^spotify:track:(\w{22})$/)?.[1];if(!n||!id||(last?.uri===uri&&last.pick===n.uri))return;const artist=n.kind==='artist'?n.name:n.artist;let name=n.name;
+async function heard(uri){const n=live(),id=(uri||'').match(/^spotify:track:(\w{22})$/)?.[1];if(!n||!id)return;arm();if((last?.uri===uri&&last.pick===n.uri))return;const artist=n.kind==='artist'?n.name:n.artist;let name=n.name;
   last={pick:n.uri,uri,name,artist};if(n.kind==='artist'||n.uri!==uri)try{name=(await(await fetch('https://open.spotify.com/oembed?url=https://open.spotify.com/track/'+id,{signal:AbortSignal.timeout(6000)})).json()).title||name}catch{}
   if(last.uri!==uri)return;last.name=name;keep();paint();if(ctl)on($('r').classList.contains('on'))}
 // newest plays, straight from ListenBrainz when a username is set
