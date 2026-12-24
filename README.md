@@ -1570,57 +1570,57 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 25 0 1.42
-vertex 29 0 1.42
-vertex 29 4 1.42
+vertex 25 0 1.94
+vertex 29 0 1.94
+vertex 29 4 1.94
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 25 0 1.42
-vertex 29 4 1.42
-vertex 25 4 1.42
+vertex 25 0 1.94
+vertex 29 4 1.94
+vertex 25 4 1.94
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 25 0 0
 vertex 29 0 0
-vertex 29 0 1.42
+vertex 29 0 1.94
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 25 0 0
-vertex 29 0 1.42
-vertex 25 0 1.42
+vertex 29 0 1.94
+vertex 25 0 1.94
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 25 4 0
-vertex 25 4 1.42
-vertex 29 4 1.42
+vertex 25 4 1.94
+vertex 29 4 1.94
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 25 4 0
-vertex 29 4 1.42
+vertex 29 4 1.94
 vertex 29 4 0
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 25 0 0
-vertex 25 0 1.42
-vertex 25 4 1.42
+vertex 25 0 1.94
+vertex 25 4 1.94
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 25 0 0
-vertex 25 4 1.42
+vertex 25 4 1.94
 vertex 25 4 0
 endloop
 endfacet
@@ -1628,14 +1628,14 @@ facet normal 1 0 0
 outer loop
 vertex 29 0 0
 vertex 29 4 0
-vertex 29 4 1.42
+vertex 29 4 1.94
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 29 0 0
-vertex 29 4 1.42
-vertex 29 0 1.42
+vertex 29 4 1.94
+vertex 29 0 1.94
 endloop
 endfacet
 endsolid commits
