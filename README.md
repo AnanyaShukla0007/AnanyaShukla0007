@@ -1,25 +1,40 @@
 <div align="center">
 
-<a href="https://ananya-shukla-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./dark.svg"><source media="(prefers-color-scheme: light)" srcset="./light.svg"><img src="./dark.svg" width="100%" alt="Ananya Shukla: AI/ML Developer, Data Analyst and .NET Developer in Delhi NCR, India. President of Club Literario, emcee and dancer."></picture></a>
+<a href="https://ananya-shukla-portfolio.vercel.app/"><img src="./board/hero.svg" width="100%" alt="Ananya Shukla. AI and machine learning developer, data analyst and .NET developer in Delhi NCR, India. Open to roles."></a>
 
-## Tune in
+<img src="./board/versions.svg" width="100%" alt="Four versions of Ananya: engineer, dancer, host and reader. Each one runs into the next and becomes part of her, until one Ananya is left with all four.">
 
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/radio/?play=1"><img src="./radio/radio.svg" width="100%" alt="Radio playing the last song from my Spotify. Select to play."></a>
-<a href="https://open.spotify.com/user/31bjz54dyzjaz624wsxutqdrsth4"><img src="./radio/spotify.svg" width="16%" alt="Spotify"></a><a href="https://www.linkedin.com/in/ananya-shukla26"><img src="./radio/linkedin.svg" width="16%" alt="LinkedIn"></a><a href="https://github.com/AnanyaShukla0007?tab=repositories"><img src="./radio/github.svg" width="16%" alt="GitHub repositories"></a><a href="https://ananya-shukla-portfolio.vercel.app/"><img src="./radio/portfolio.svg" width="16%" alt="Portfolio"></a><a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./radio/graphs.svg" width="16%" alt="Interactive graphs"></a><a href="mailto:ananyashukla0307@gmail.com"><img src="./radio/email.svg" width="16%" alt="Email"></a>
+<a href="https://open.spotify.com/user/31bjz54dyzjaz624wsxutqdrsth4"><img src="./board/stamp-spotify.svg" width="16%" alt="Spotify"></a><a href="https://www.linkedin.com/in/ananya-shukla26"><img src="./board/stamp-linkedin.svg" width="16%" alt="LinkedIn"></a><a href="https://github.com/AnanyaShukla0007?tab=repositories"><img src="./board/stamp-github.svg" width="16%" alt="GitHub repositories"></a><a href="https://ananya-shukla-portfolio.vercel.app/"><img src="./board/stamp-portfolio.svg" width="16%" alt="Portfolio"></a><a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./board/stamp-graphs.svg" width="16%" alt="Interactive graphs"></a><a href="mailto:ananyashukla0307@gmail.com"><img src="./board/stamp-email.svg" width="16%" alt="Email"></a>
 
-## Builds
+<img src="./board/label-listening.svg" width="100%" alt="On repeat">
 
-<a href="https://bharatclaim.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/bharatclaim-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/bharatclaim-light.svg"><img src="./graphs/bharatclaim-dark.svg" width="49%" alt="BharatClaim: finds what an insurer owes you"></picture></a> <a href="https://terrawatch-lacf.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/terrawatch-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/terrawatch-light.svg"><img src="./graphs/terrawatch-dark.svg" width="49%" alt="TerraWatch: watches land change from space"></picture></a>
-<a href="https://rag-scraper-ananya.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/rag-scraper-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/rag-scraper-light.svg"><img src="./graphs/rag-scraper-dark.svg" width="49%" alt="RAG Scraper: answers questions with no server"></picture></a> <a href="https://parkease-lemon.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/parkease-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/parkease-light.svg"><img src="./graphs/parkease-dark.svg" width="49%" alt="ParkEase: finds and books your parking slot"></picture></a>
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/radio/?play=1"><img src="./radio/radio.svg" width="100%" alt="Record player with the last song from my Spotify. Select to play."></a>
 
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/web-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/web-light.svg"><img src="./graphs/web-dark.svg" width="100%" alt="Map of my projects and jobs linked to the technology each one used. Select for the interactive version."></picture></a>
+<img src="./board/label-projects.svg" width="100%" alt="Projects">
 
-## Numbers
+<a href="https://bharatclaim.onrender.com/"><img src="./board/project-bharatclaim.svg" width="49%" alt="BharatClaim, live web app: finds wrong cuts in health insurance claims. PostgreSQL, Render"></a><a href="https://terrawatch-lacf.onrender.com/"><img src="./board/project-terrawatch.svg" width="49%" alt="TerraWatch, live web app: satellite photos show what changed anywhere on Earth. Sentinel-2, MapLibre GL"></a>
+<a href="https://rag-scraper-ananya.onrender.com/"><img src="./board/project-rag-scraper.svg" width="49%" alt="RAG Scraper, live web app: ask any web page or PDF a question. Transformers.js, MiniLM, Groq"></a><a href="https://parkease-lemon.vercel.app/"><img src="./board/project-parkease.svg" width="49%" alt="ParkEase, live web app: find, book and pay for parking. ASP.NET Core, Angular, SQL Server"></a>
+<a href="https://quantameasure.vercel.app/"><img src="./board/project-quantameasure.svg" width="49%" alt="QuantaMeasure, live web app: converts and calculates units. ASP.NET Core, Angular, Docker"></a><a href="https://github.com/goyalishi/DocNova"><img src="./board/project-docnova.svg" width="49%" alt="DocNova, team project, shown as an illustration: documents a team can edit together. React, Node.js, Socket.IO, MongoDB"></a>
 
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/commits-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/commits-light.svg"><img src="./graphs/commits-dark.svg" width="100%" alt="Commits by month"></picture></a>
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/clock-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/clock-light.svg"><img src="./graphs/clock-dark.svg" width="49%" alt="Commits by hour of day"></picture></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/lang-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/lang-light.svg"><img src="./graphs/lang-dark.svg" width="49%" alt="Code by language"></picture></a>
+<img src="./board/label-skills.svg" width="100%" alt="Skills">
 
-**The same commits in 3D. Grab it and spin.**
+<a href="https://ananya-shukla-portfolio.vercel.app/"><img src="./board/skills.svg" width="100%" alt="AI / ML: Machine learning, CNNs, NLP, RAG, LangChain, Hugging Face, Embeddings, scikit-learn, Transformers.js, Prompt design. Data: Pandas, NumPy, Power BI, Tableau, Excel, Data cleaning, Statistics, Satellite imagery. Languages: Python, C#, SQL, Java, JavaScript, TypeScript, HTML, CSS. Backend: ASP.NET Core, Web API, EF Core, FastAPI, REST APIs, JWT auth, Role-based access, SOLID / OOP. Web + SQL: Angular, React, SQL Server, MySQL, PostgreSQL, Schema design, Migrations, MapLibre GL. Test + ship: Docker, Jenkins, CI/CD, AWS EC2 / S3, Git, GitHub, MSTest, NUnit, Postman, Swagger, UiPath"></a>
+
+<img src="./board/label-games.svg" width="100%" alt="Games you can play">
+
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/encore/"><img src="./board/pin-encore.svg" width="33%" alt="Play Encore, a one-minute dance game"></a><a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/"><img src="./board/pin-stage.svg" width="33%" alt="Play Light the Stage, a word guessing game"></a><a href="https://ananyashukla0007.github.io/AnanyaShukla0007/pool/"><img src="./board/pin-pool.svg" width="33%" alt="Play Break Shot, a pool game where every potted ball reveals a project"></a>
+
+<img src="./board/label-numbers.svg" width="100%" alt="The numbers, but pretty">
+
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./graphs/commits-light.svg" width="100%" alt="Commits by month"></a>
+
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./graphs/clock-light.svg" width="49%" alt="Commits by hour of day"></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./graphs/lang-light.svg" width="49%" alt="Code by language"></a>
+
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./graphs/web-light.svg" width="100%" alt="Map of my projects and jobs linked to the technology each one used. Select for the interactive version."></a>
+
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><img src="./graphs/timeline-light.svg" width="100%" alt="Timeline of my degree, club presidency and jobs from 2024 to 2026"></a>
+
+<img src="./board/label-spin.svg" width="100%" alt="My commits in 3D. Grab it and spin.">
 
 </div>
 
@@ -1627,24 +1642,3 @@ endsolid commits
 ```
 
 <!-- /SKYLINE -->
-
-<div align="center">
-
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/graphs/"><picture><source media="(prefers-color-scheme: dark)" srcset="./graphs/timeline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./graphs/timeline-light.svg"><img src="./graphs/timeline-dark.svg" width="100%" alt="Timeline of my degree, club presidency and jobs from 2024 to 2026"></picture></a>
-
-## Play
-
-**Light the Stage.** Pick a letter. Six misses and it's a blackout.
-
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/"><img src="./stage/stage.svg" width="100%" alt="Play Light the Stage, a word guessing game"></a>
-
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=A"><kbd>&nbsp;<b>A</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=B"><kbd>&nbsp;<b>B</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=C"><kbd>&nbsp;<b>C</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=D"><kbd>&nbsp;<b>D</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=E"><kbd>&nbsp;<b>E</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=F"><kbd>&nbsp;<b>F</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=G"><kbd>&nbsp;<b>G</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=H"><kbd>&nbsp;<b>H</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=I"><kbd>&nbsp;<b>I</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=J"><kbd>&nbsp;<b>J</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=K"><kbd>&nbsp;<b>K</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=L"><kbd>&nbsp;<b>L</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=M"><kbd>&nbsp;<b>M</b>&nbsp;</kbd></a><br>
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=N"><kbd>&nbsp;<b>N</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=O"><kbd>&nbsp;<b>O</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=P"><kbd>&nbsp;<b>P</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=Q"><kbd>&nbsp;<b>Q</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=R"><kbd>&nbsp;<b>R</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=S"><kbd>&nbsp;<b>S</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=T"><kbd>&nbsp;<b>T</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=U"><kbd>&nbsp;<b>U</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=V"><kbd>&nbsp;<b>V</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=W"><kbd>&nbsp;<b>W</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=X"><kbd>&nbsp;<b>X</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=Y"><kbd>&nbsp;<b>Y</b>&nbsp;</kbd></a> <a href="https://ananyashukla0007.github.io/AnanyaShukla0007/stage/?l=Z"><kbd>&nbsp;<b>Z</b>&nbsp;</kbd></a>
-
-<br>
-
-**Break Shot.** Pot a ball, open a project.
-
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/pool/"><img src="./pool/table.svg" width="100%" alt="Play Break Shot, a pool game where every potted ball reveals a project"></a>
-
-</div>
