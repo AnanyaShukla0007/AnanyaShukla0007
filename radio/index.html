@@ -16,12 +16,14 @@ button:hover{border-color:#FBBF24}:focus-visible{outline:3px solid #22D3EE;outli
 #list{display:grid;gap:6px;margin:0;padding:0;list-style:none}#list button{width:100%;text-align:left}#list small{color:#C4B5FD}#sp:empty,[hidden]{display:none!important}#msg{color:#DDD6FE;margin:0;font-size:14px}
 @media(prefers-reduced-motion:reduce){.on #eq i{animation:none;transform:scaleY(.5)}}
 #mini{display:inline-flex;align-items:center}
+#ask{max-width:420px;width:calc(100% - 32px);border:2px solid #DF7F98;border-radius:24px;background:#FCE1E7;color:#43202F;padding:28px;text-align:center}#ask::backdrop{background:#07111fcc}#ask h2{margin:0 0 8px;color:#6E1A38;font-size:24px}#ask p{margin:0 0 20px;line-height:1.5}#ask #stay,#ask button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:26px;font:inherit;font-weight:700;margin:0;text-decoration:none;cursor:pointer}#ask #stay{background:#B4233F;border:2px solid #B4233F;color:#fff}#ask button{background:none;border:0;color:#6E1A38;margin-top:8px;min-height:44px;text-decoration:underline}#ask :focus-visible{outline:3px solid #6E1A38;outline-offset:3px}
 </style></head><body><main>
 <nav><h1>Ananya FM</h1><span><a href="../graphs/">Graphs</a> · <a href="../pool/">Pool</a> · <a href="https://github.com/AnanyaShukla0007">GitHub</a></span></nav>
 <div class="radio" id="r"><div class="screen" role="status"><p class="tag" id="tag"></p><h2 id="t"></h2><p class="sub" id="s"></p><div id="eq" aria-hidden="true"></div></div>
 <div class="knobs"><button id="play">Play</button><a class="go" id="mini" target="_blank" href="https://github.com/AnanyaShukla0007">Keep playing on my profile</a><div class="dial"><label for="d"><span>Tune</span><span id="mhz"></span></label><input id="d" type="range" min="88" max="108" step=".1" value="88.1"></div></div>
 <div id="pre" role="group" aria-label="Stations"></div><p id="msg" hidden></p><div id="box"><div id="sp"></div></div><ul id="list"></ul></div></main>
-<script src="now.js"></script><script src="user.js"></script><script>
+<script src="now.js"></script><script src="user.js"></script><dialog id="ask" aria-labelledby="askt"><h2 id="askt">Take the song with you?</h2><p>Going back closes the radio. Keep listening and a small player with Pause, Next and Library stays on top of my profile.</p><a class="go" id="stay" target="_blank" href="https://github.com/AnanyaShukla0007" autofocus>Keep listening on my profile</a><button id="quit">Stop and go back</button></dialog>
+<script>
 const $=i=>document.getElementById(i),NOW_=[...window.NOW||[]],PROFILE='https://open.spotify.com/user/31bjz54dyzjaz624wsxutqdrsth4';
 const S=[[88.1,'Spotify',"Ananya's Spotify",'What I listen to',PROFILE],[91.5,'LinkedIn','LinkedIn','The professional broadcast','https://www.linkedin.com/in/ananya-shukla26'],[94.7,'GitHub','GitHub','Code, live from the repo','https://github.com/AnanyaShukla0007'],[98.3,'Portfolio','Portfolio','Projects, stage videos and more','https://ananya-shukla-portfolio.vercel.app/'],[102.6,'Graphs','My work in graphs','Drag things around','../graphs/'],[106.4,'Email','Say hello','ananyashukla0307@gmail.com','mailto:ananyashukla0307@gmail.com']];
 let pip=null,cur=0,song=0,ctl=null,ready=false,want=new URLSearchParams(location.search).has('play'),ac;
@@ -32,10 +34,13 @@ async function shared(){try{const s=await(await fetch(API+'?json',{signal:AbortS
 // Spotify's player adds its own Back steps, and Back would show the profile as it was before the song changed.
 // So one Back from here always goes to a fresh profile.
 // The player can add a step at any time, so this keeps checking and stays on top of it.
-function arm(){if(going||armed===history.length||!document.referrer.startsWith('https://github.com/'))return;const start=!armed;history.pushState({at:history.length},'');armed=history.length;if(start)setInterval(arm,200)}
+function arm(){if(going||$('ask').open||armed===history.length||!document.referrer.startsWith('https://github.com/'))return;const start=!armed;history.pushState({at:history.length},'');armed=history.length;if(start)setInterval(arm,200)}
 const first=history.length;let going=false,saving=Promise.resolve(),stale='';
 history.replaceState({at:first-1},'');
-addEventListener('popstate',async e=>{if(!armed||going)return;going=true;const n=first-1-(e.state?.at??first-1);if(n<0)history.go(n);
+addEventListener('popstate',async e=>{if(!armed||going)return;
+  // leaving this page stops the song, so offer to take it along; Back once more really leaves
+  if($('mini')&&$('r').classList.contains('on')&&!$('ask').open){$('ask').showModal();armed=-1;return}
+  going=true;const n=first-1-(e.state?.at??first-1);if(n<0)history.go(n);
   // let a song chosen a moment ago finish saving, so the profile already shows it
   await Promise.race([saving,new Promise(r=>setTimeout(r,4000))]);setTimeout(()=>location.replace(HOME),120)});
 // one at a time and in order, so the newest choice always wins
@@ -58,9 +63,13 @@ let API_=null,turn=0;
 function player(uri){const me=++turn;if(ctl){try{ctl.destroy()}catch{}}ctl=null;ready=false;on(false);$('box').textContent='';const d=document.createElement('div');d.id='sp';$('box').append(d);
   API_.createController(d,{uri,width:'100%',height:152},c=>{if(me!==turn)return c.destroy();ctl=c;c.addListener('ready',()=>{if(me!==turn)return;ready=true;$('msg').hidden=true;if(want&&live()?.uri){want=false;c.play()}});c.addListener('playback_update',e=>{if(me!==turn)return;on(!e.data.isPaused);if(!e.data.isPaused&&!e.data.isBuffering)heard(e.data.playingURI)})})}
 // GitHub allows no sound on a profile, so the song stays here and a small floating player goes along
+document.querySelectorAll('a[href="'+HOME+'"]:not(.go)').forEach(l=>l.addEventListener('click',e=>{if($('mini')&&$('r').classList.contains('on')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('ask').showModal()}}));
+$('quit').onclick=()=>{going=true;location.replace(HOME)};
+// closed with Escape: they are staying here
+$('ask').addEventListener('cancel',()=>setTimeout(arm));
 function mini(){if(!pip)return;const d=pip.document,n=live(),m=mine(n);d.getElementById('t').textContent=n?(m||n).name:'';d.getElementById('s').textContent=n?(m||n).artist:'';const v=$('r').classList.contains('on');d.getElementById('p').textContent=v?'Pause':'Play';d.body.classList.toggle('on',v)}
 // phones have no floating player and stop the song when you leave the page
-if(!window.documentPictureInPicture&&matchMedia('(pointer:coarse)').matches)$('mini').remove();else $('mini').onclick=()=>{if(cur!==0)tune(0,true);if(!$('r').classList.contains('on')&&live()?.uri){if(ready)ctl.play();else want=true}
+if(!window.documentPictureInPicture&&matchMedia('(pointer:coarse)').matches)$('mini').remove();else $('mini').onclick=$('stay').onclick=()=>{if($('ask').open)$('ask').close();arm();if(cur!==0)tune(0,true);if(!$('r').classList.contains('on')&&live()?.uri){if(ready)ctl.play();else want=true}
   if(!window.documentPictureInPicture||pip)return;
   documentPictureInPicture.requestWindow({width:360,height:240,preferInitialWindowPlacement:true}).then(w=>{pip=w;const d=w.document;d.title='Ananya FM';
     d.head.insertAdjacentHTML('beforeend',`<style>*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:#FCE1E7;color:#43202F;font:14px/1.35 Georgia,serif;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 12px}#top{display:flex;gap:12px;align-items:center;min-height:0;flex:0 1 auto}
