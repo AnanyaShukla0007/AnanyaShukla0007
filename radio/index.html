@@ -39,7 +39,7 @@ const first=history.length;let going=false,saving=Promise.resolve(),stale='';
 history.replaceState({at:first-1},'');
 addEventListener('popstate',async e=>{if(!armed||going)return;
   // leaving this page stops the song, so offer to take it along; Back once more really leaves
-  if($('mini')&&$('r').classList.contains('on')&&!$('ask').open){$('ask').showModal();armed=-1;return}
+  if($('mini')&&listening()&&!$('ask').open){$('ask').showModal();armed=-1;return}
   going=true;const n=first-1-(e.state?.at??first-1);if(n<0)history.go(n);
   // let a song chosen a moment ago finish saving, so the profile already shows it
   await Promise.race([saving,new Promise(r=>setTimeout(r,4000))]);setTimeout(()=>location.replace(HOME),120)});
@@ -57,13 +57,15 @@ $('d').oninput=()=>{const v=+$('d').value;$('mhz').textContent=v.toFixed(1)+' FM
 $('d').onchange=()=>tune(cur,true);
 const go=u=>u.startsWith('mailto:')?location.href=u:window.open(u,'_blank','noopener');
 $('play').onclick=()=>{const n=live();if(cur!==0)return go(S[cur][4]);if(!n)return go(PROFILE);if(!n.uri)return go(n.url);
-  if(ready)ctl.togglePlay();else{want=true;$('msg').hidden=false;$('msg').innerHTML='Warming up. If nothing plays, <a target="_blank" rel="noopener">open it in Spotify</a>.';$('msg').querySelector('a').href=n.url}};
+  wish=!$('r').classList.contains('on');arm();if(ready)ctl.togglePlay();else{want=true;$('msg').hidden=false;$('msg').innerHTML='Warming up. If nothing plays, <a target="_blank" rel="noopener">open it in Spotify</a>.';$('msg').querySelector('a').href=n.url}};
 // every choice gets a fresh player: sending the old one to a new song would add a step to the Back button
-let API_=null,turn=0;
-function player(uri){const me=++turn;if(ctl){try{ctl.destroy()}catch{}}ctl=null;ready=false;on(false);$('box').textContent='';const d=document.createElement('div');d.id='sp';$('box').append(d);
-  API_.createController(d,{uri,width:'100%',height:152},c=>{if(me!==turn)return c.destroy();ctl=c;c.addListener('ready',()=>{if(me!==turn)return;ready=true;$('msg').hidden=true;if(want&&live()?.uri){want=false;c.play()}});c.addListener('playback_update',e=>{if(me!==turn)return;on(!e.data.isPaused);if(!e.data.isPaused&&!e.data.isBuffering)heard(e.data.playingURI)})})}
+let API_=null,turn=0,wish=false,begun=false;
+// a song counts from the click, not from when Spotify gets it going
+const listening=()=>wish||$('r').classList.contains('on');
+function player(uri){const me=++turn;begun=false;if(ctl){try{ctl.destroy()}catch{}}ctl=null;ready=false;on(false);$('box').textContent='';const d=document.createElement('div');d.id='sp';$('box').append(d);
+  API_.createController(d,{uri,width:'100%',height:152},c=>{if(me!==turn)return c.destroy();ctl=c;c.addListener('ready',()=>{if(me!==turn)return;ready=true;$('msg').hidden=true;if(want&&live()?.uri){want=false;c.play()}});c.addListener('playback_update',e=>{if(me!==turn)return;on(!e.data.isPaused);if(!e.data.isPaused)begun=wish=true;else if(begun)wish=false;if(!e.data.isPaused&&!e.data.isBuffering)heard(e.data.playingURI)})})}
 // GitHub allows no sound on a profile, so the song stays here and a small floating player goes along
-document.querySelectorAll('a[href="'+HOME+'"]:not(.go)').forEach(l=>l.addEventListener('click',e=>{if($('mini')&&$('r').classList.contains('on')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('ask').showModal()}}));
+document.querySelectorAll('a[href="'+HOME+'"]:not(.go)').forEach(l=>l.addEventListener('click',e=>{if($('mini')&&listening()&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('ask').showModal()}}));
 $('quit').onclick=()=>{going=true;location.replace(HOME)};
 // closed with Escape: they are staying here
 $('ask').addEventListener('cancel',()=>setTimeout(arm));
@@ -79,7 +81,7 @@ nav{display:flex;gap:8px;flex:none}@media(max-height:125px){#v{width:36px;height
     d.body.innerHTML='<div id="top"><div id="v" aria-hidden="true"></div><div><div id="t"></div><div id="s"></div></div></div><nav><button id="p"></button><button id="x">Next</button><button id="l">Library</button></nav>';
     d.getElementById('p').onclick=()=>{if(ready)ctl.togglePlay();else want=true};d.getElementById('x').onclick=()=>pick((song+1)%NOW_.length);d.getElementById('l').onclick=()=>{window.focus()};
     w.addEventListener('pagehide',()=>{pip=null});mini()}).catch(()=>{})};
-function pick(i){song=i;stale=now;now='';paint();const n=NOW_[i];if(n.uri){save(n.uri,n.uri);arm()}if(!n.uri)go(n.url);else{want=true;if(API_)player(n.uri)}}
+function pick(i){wish=!!NOW_[i]?.uri;song=i;stale=now;now='';paint();const n=NOW_[i];if(n.uri){save(n.uri,n.uri);arm()}if(!n.uri)go(n.url);else{want=true;if(API_)player(n.uri)}}
 function list(){$('list').textContent='';NOW_.forEach((n,i)=>{const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.textContent=n.name+' ';s.textContent=n.artist;b.append(s);b.onclick=()=>pick(i);l.append(b);$('list').append(l)})}
 // Spotify says which track is really playing; right after a new choice it still reports the old one, so skip that
 let now='';
