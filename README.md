@@ -8,7 +8,7 @@
 
 <img src="./board/label-listening.svg" width="100%" alt="On repeat">
 
-<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/radio/?play=1"><img src="./radio/radio.svg" width="100%" alt="Record player with the last song from my Spotify. Select to play."></a>
+<a href="https://ananyashukla0007.github.io/AnanyaShukla0007/radio/?play=1"><img src="https://ananya-shukla-portfolio.vercel.app/api/radio" width="100%" alt="Record player showing the last song played on my radio. Select to play."></a>
 
 <img src="./board/label-projects.svg" width="100%" alt="Projects">
 
