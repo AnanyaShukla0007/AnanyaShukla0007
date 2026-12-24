@@ -30,10 +30,16 @@ let last=null,armed=false;try{last=JSON.parse(localStorage.getItem('radio-last')
 async function shared(){try{const s=await(await fetch(API+'?json',{signal:AbortSignal.timeout(4000)})).json();if(!s?.id)return;const uri='spotify:track:'+s.id,a=s.artist.split(', '),n=NOW_.find(n=>n.uri===uri)||NOW_.find(n=>n.kind==='artist'&&a.includes(n.name))||NOW_.find(n=>a.includes(n.artist));if(n)last={pick:n.uri,uri,name:s.name,artist:s.artist}}catch{}}
 // Spotify's player adds its own Back steps, and Back would show the profile as it was before the song changed.
 // So one Back from here always goes to a fresh profile.
-function arm(){if(armed!==history.length&&document.referrer.startsWith('https://github.com/')){history.pushState(0,'');armed=history.length}}
-const first=history.length;let going=false;
-addEventListener('popstate',()=>{if(!armed||going)return;going=true;const n=first-armed+1;if(n<0)history.go(n);setTimeout(()=>location.replace(HOME),n<0?120:0)});
-const keep=()=>{try{localStorage.setItem('radio-last',JSON.stringify(last))}catch{}fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:last.uri.slice(14)})}).catch(()=>{})},mine=n=>last&&n&&last.pick===n.uri?last:null;
+// The player can add a step at any time, so this keeps checking and stays on top of it.
+function arm(){if(going||armed===history.length||!document.referrer.startsWith('https://github.com/'))return;const start=!armed;history.pushState({at:history.length},'');armed=history.length;if(start)setInterval(arm,200)}
+const first=history.length;let going=false,saving=Promise.resolve(),stale='';
+history.replaceState({at:first-1},'');
+addEventListener('popstate',async e=>{if(!armed||going)return;going=true;const n=first-1-(e.state?.at??first-1);if(n<0)history.go(n);
+  // let a song chosen a moment ago finish saving, so the profile already shows it
+  await Promise.race([saving,new Promise(r=>setTimeout(r,4000))]);setTimeout(()=>location.replace(HOME),120)});
+// one at a time and in order, so the newest choice always wins
+function save(pick,uri){const p=saving.then(()=>fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({uri})})).then(r=>r.status===200?r.json():null).catch(()=>null).then(v=>{if(v&&live()?.uri===pick){last={pick,uri:'spotify:track:'+v.id,name:v.name,artist:v.artist};try{localStorage.setItem('radio-last',JSON.stringify(last))}catch{}paint();if(ctl)on($('r').classList.contains('on'))}});return saving=p}
+const mine=n=>last&&n&&last.pick===n.uri?last:null;
 for(let i=0;i<30;i++){const b=document.createElement('i');b.style.setProperty('--h',(.25+(i*37%70)/100).toFixed(2));b.style.animationDuration=.45+(i*13%60)/100+'s';$('eq').append(b)}
 S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<small>${s[0]}</small>${s[1]}`;b.onclick=()=>tune(i);$('pre').append(b)});
 const live=()=>cur===0&&NOW_[song],on=v=>{$('r').classList.toggle('on',v);if(cur===0&&live()?.uri)$('play').textContent=v?'Pause':'Play'};
@@ -46,18 +52,21 @@ $('d').onchange=()=>tune(cur,true);
 const go=u=>u.startsWith('mailto:')?location.href=u:window.open(u,'_blank','noopener');
 $('play').onclick=()=>{const n=live();if(cur!==0)return go(S[cur][4]);if(!n)return go(PROFILE);if(!n.uri)return go(n.url);
   if(ready)ctl.togglePlay();else{want=true;$('msg').hidden=false;$('msg').innerHTML='Warming up. If nothing plays, <a target="_blank" rel="noopener">open it in Spotify</a>.';$('msg').querySelector('a').href=n.url}};
-function pick(i){song=i;paint();const n=NOW_[i];if(n.uri&&ready){ctl.loadUri(n.uri);ctl.play()}else if(!n.uri)go(n.url);else want=true}
+// every choice gets a fresh player: sending the old one to a new song would add a step to the Back button
+let API_=null,turn=0;
+function player(uri){const me=++turn;if(ctl){try{ctl.destroy()}catch{}}ctl=null;ready=false;on(false);$('box').textContent='';const d=document.createElement('div');d.id='sp';$('box').append(d);
+  API_.createController(d,{uri,width:'100%',height:152},c=>{if(me!==turn)return c.destroy();ctl=c;c.addListener('ready',()=>{if(me!==turn)return;ready=true;$('msg').hidden=true;if(want&&live()?.uri){want=false;c.play()}});c.addListener('playback_update',e=>{if(me!==turn)return;on(!e.data.isPaused);if(!e.data.isPaused&&!e.data.isBuffering)heard(e.data.playingURI)})})}
+function pick(i){song=i;stale=now;now='';paint();const n=NOW_[i];if(n.uri){save(n.uri,n.uri);arm()}if(!n.uri)go(n.url);else{want=true;if(API_)player(n.uri)}}
 function list(){$('list').textContent='';NOW_.forEach((n,i)=>{const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.textContent=n.name+' ';s.textContent=n.artist;b.append(s);b.onclick=()=>pick(i);l.append(b);$('list').append(l)})}
-// Spotify says which track is really playing, so an artist station can show the song too
-async function heard(uri){const n=live(),id=(uri||'').match(/^spotify:track:(\w{22})$/)?.[1];if(!n||!id)return;arm();if((last?.uri===uri&&last.pick===n.uri))return;const artist=n.kind==='artist'?n.name:n.artist;let name=n.name;
-  last={pick:n.uri,uri,name,artist};if(n.kind==='artist'||n.uri!==uri)try{name=(await(await fetch('https://open.spotify.com/oembed?url=https://open.spotify.com/track/'+id,{signal:AbortSignal.timeout(6000)})).json()).title||name}catch{}
-  if(last.uri!==uri)return;last.name=name;keep();paint();if(ctl)on($('r').classList.contains('on'))}
+// Spotify says which track is really playing; right after a new choice it still reports the old one, so skip that
+let now='';
+function heard(uri){const n=live();if(!n||!/^spotify:track:\w{22}$/.test(uri||''))return;arm();if(uri===stale||uri===now)return;stale='';now=uri;if(last?.uri!==uri||last.pick!==n.uri)save(n.uri,uri)}
 // newest plays, straight from ListenBrainz when a username is set
 async function fresh(){if(!window.LB)return;try{const r=await fetch(`https://api.listenbrainz.org/1/user/${encodeURIComponent(LB)}/listens?count=40`,{signal:AbortSignal.timeout(5000)}),seen=new Set,out=[];
   for(const{track_metadata:m}of(await r.json()).payload.listens){const k=m.track_name+m.artist_name;if(seen.has(k))continue;seen.add(k);const id=(m.additional_info?.spotify_id||'').match(/track\/(\w{22})/)?.[1];
     out.push({name:m.track_name,artist:m.artist_name,uri:id?'spotify:track:'+id:'',url:id?'https://open.spotify.com/track/'+id:'https://open.spotify.com/search/'+encodeURIComponent(m.track_name+' '+m.artist_name)})}
   if(out.length)NOW_.splice(0,NOW_.length,...out.slice(0,8))}catch{}}
-fresh().then(shared).then(()=>{const at=NOW_.findIndex(n=>mine(n));if(at>=0)song=at;list();paint();const f=NOW_.find(n=>n.uri);if(f){window.onSpotifyIframeApiReady=api=>api.createController($('sp'),{uri:mine(live())?.uri||live()?.uri||f.uri,width:'100%',height:152},c=>{ctl=c;c.addListener('ready',()=>{ready=true;$('msg').hidden=true;if(want&&live()?.uri){want=false;c.play()}});c.addListener('playback_update',e=>{on(!e.data.isPaused);if(!e.data.isPaused&&!e.data.isBuffering)heard(e.data.playingURI)})});
+fresh().then(shared).then(()=>{const at=NOW_.findIndex(n=>mine(n));if(at>=0)song=at;list();paint();const f=NOW_.find(n=>n.uri);if(f){window.onSpotifyIframeApiReady=api=>{API_=api;player(mine(live())?.uri||live()?.uri||f.uri)};
   const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.append(s)}});
 paint();
 </script></body></html>
